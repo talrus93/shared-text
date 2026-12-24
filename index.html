@@ -1,22 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shared Text</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="toolbar">
-    <button id="oneLine" type="button" aria-pressed="false" aria-controls="readingView">One line</button>
-  </header>
-  <main class="workspace">
-    <textarea id="sharedText" aria-label="Shared text" placeholder="Start typing..."></textarea>
-    <pre id="readingView" aria-label="Reading view" tabindex="0" hidden></pre>
-  </main>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shared Text</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <label for="wordLimit">Words per line:</label>
 
-  <script type="module" src="reader.mjs"></script>
+      <select id="wordLimit">
+        <option value="6">6</option>
+        <option value="8">8</option>
+        <option value="10">10</option>
+        <option value="12" selected>12</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+        <option value="25">25</option>
+        <option value="30">30</option>
+      </select>
 
-  <script type="module" src="app.js"></script>
-</body>
+      <button id="oneLine" type="button">One line</button>
+    </header>
+    <main class="workspace">
+      <textarea
+        id="sharedText"
+        aria-label="Shared text"
+        placeholder="Start typing..."
+      ></textarea>
+    </main>
+
+    <script type="module" src="reader.js"></script>
+
+    <script type="module" src="app.js"></script>
+  </body>
 </html>

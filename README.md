@@ -19,7 +19,7 @@ Reading mode is local to each browser and does not change the text in Firebase. 
 Run the formatter and toggle tests with Node.js:
 
 ```sh
-node --test reader.test.mjs
+node --test reader.test.js
 ```
 
 ## Important limitation
@@ -56,7 +56,7 @@ These rules mean anyone who knows the site URL can read or change the text. Do n
    - `index.html`
    - `style.css`
    - `app.js`
-   - `reader.mjs`
+   - `reader.js`
 3. Commit the files.
 4. In GitHub open:
    **Settings -> Pages**
