@@ -6,16 +6,85 @@ body {
 }
 
 body {
-  background: #ffffff;
+  background: #fff;
+  color: #202124;
+  display: flex;
+  flex-direction: column;
+  font: 18px/1.5 Arial, sans-serif;
 }
 
-#sharedText {
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 24px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+#oneLine {
+  background: #fff;
+  color: inherit;
+  border: 1px solid #d5d5d5;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: 600 14px/1.4 Arial, sans-serif;
+  cursor: pointer;
+}
+
+#oneLine[aria-pressed="true"] {
+  background: #202124;
+  color: #fff;
+  border-color: #202124;
+}
+
+#oneLine:focus-visible,
+#readingView:focus-visible {
+  outline: 2px solid #2767d6;
+  outline-offset: -2px;
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#sharedText,
+#readingView {
   width: 100%;
   height: 100%;
   box-sizing: border-box;
+  margin: 0;
   border: 0;
+  padding: 24px;
+  font: inherit;
+  color: inherit;
+  background: inherit;
+}
+
+#sharedText {
   outline: 0;
   resize: none;
-  padding: 24px;
-  font: 18px/1.5 Arial, sans-serif;
+}
+
+#readingView {
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .toolbar {
+    padding: 8px 16px;
+  }
+
+  #sharedText,
+  #readingView {
+    padding: 16px;
+  }
 }

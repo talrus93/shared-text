@@ -44,6 +44,7 @@ onValue(textRef, (snapshot) => {
     );
 
     applyingRemoteChange = false;
+    textarea.dispatchEvent(new Event("sharedtext:remote"));
   }
 });
 

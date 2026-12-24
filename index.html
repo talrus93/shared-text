@@ -7,7 +7,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <textarea id="sharedText" placeholder="Start typing..."></textarea>
+  <header class="toolbar">
+    <button id="oneLine" type="button" aria-pressed="false" aria-controls="readingView">One line</button>
+  </header>
+  <main class="workspace">
+    <textarea id="sharedText" aria-label="Shared text" placeholder="Start typing..."></textarea>
+    <pre id="readingView" aria-label="Reading view" tabindex="0" hidden></pre>
+  </main>
+
+  <script type="module" src="reader.mjs"></script>
 
   <script type="module" src="app.js"></script>
 </body>

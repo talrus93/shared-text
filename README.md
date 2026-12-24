@@ -10,6 +10,18 @@ The smallest practical shared text web app:
 - no backend server to maintain
 - deployable on GitHub Pages
 
+## Reading mode
+
+Click **One line** in the top-right corner to view each sentence on a separate line. Long sentences are split near 90 characters, preferring punctuation or spaces. Click again to return to editing.
+
+Reading mode is local to each browser and does not change the text in Firebase. Remote edits still appear while reading. Sentence detection is heuristic and can occasionally misidentify uncommon abbreviations.
+
+Run the formatter and toggle tests with Node.js:
+
+```sh
+node --test reader.test.mjs
+```
+
 ## Important limitation
 
 This is intentionally a tiny app, not a Google Docs clone.
@@ -44,6 +56,7 @@ These rules mean anyone who knows the site URL can read or change the text. Do n
    - `index.html`
    - `style.css`
    - `app.js`
+   - `reader.mjs`
 3. Commit the files.
 4. In GitHub open:
    **Settings -> Pages**
