@@ -112,13 +112,14 @@ export function formatReadingText(text, maxWords = DEFAULT_WORD_LIMIT) {
 // 4. Connect the formatting controls
 export function setupFormatting(button, editor, wordLimit) {
   function applyFormatting() {
-    const formatted = formatReadingText(editor.value, Number(wordLimit.value));
+    const originalText = editor.innerText;
 
-    if (formatted === editor.value) return;
+    const formatted = formatReadingText(originalText, Number(wordLimit.value));
 
-    editor.value = formatted;
+    if (formatted === originalText) return;
 
-    // Notify Firebase that the text has changed.
+    editor.textContent = formatted;
+
     editor.dispatchEvent(new Event("input", { bubbles: true }));
   }
 

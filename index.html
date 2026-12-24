@@ -24,11 +24,14 @@
       <button id="oneLine" type="button">One line</button>
     </header>
     <main class="workspace">
-      <textarea
+      <div
         id="sharedText"
+        contenteditable="plaintext-only"
+        role="textbox"
+        aria-multiline="true"
         aria-label="Shared text"
-        placeholder="Start typing..."
-      ></textarea>
+        data-placeholder="Start typing..."
+      ></div>
     </main>
 
     <script type="module" src="reader.js"></script>
